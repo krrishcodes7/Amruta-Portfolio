@@ -1,0 +1,12 @@
+[build]
+  base = "."
+  command = "corepack enable && corepack prepare pnpm@10.26.1 --activate && pnpm install --frozen-lockfile && NODE_ENV=production pnpm --filter @workspace/portfolio run build"
+  publish = "artifacts/portfolio/dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
